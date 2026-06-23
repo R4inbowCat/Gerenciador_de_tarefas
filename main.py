@@ -32,49 +32,33 @@ tarefas = []
 # =====================================================================
 
 def adicionar_tarefa(titulo, prioridade="media"):
-    """
-    Cria uma nova tarefa e adiciona à lista `tarefas`.
-
-    A tarefa deve ser um dicionário com as chaves:
-        - "titulo": o texto recebido no parâmetro `titulo`
-        - "concluida": deve começar como False
-        - "prioridade": o texto recebido no parâmetro `prioridade`
-
-    Depois de adicionar, exiba uma mensagem confirmando que a tarefa
-    foi criada (pode usar print).
-    """
-    # TODO (Aula 1): crie o dicionário da tarefa
-    # TODO (Aula 1): adicione o dicionário à lista `tarefas`
-    # TODO (Aula 1): exiba uma mensagem de confirmação
+    tarefa = {'titulo':titulo,'concluida':False,'prioridade':prioridade}
+    tarefas.append(tarefa)
+    print(f"\nTarefa {titulo} adicionada.")
+   
     # TODO (Aula 3): depois de implementar salvar_tarefas(), chame-a aqui
     pass
 
 
 def listar_tarefas():
-    """
-    Exibe todas as tarefas cadastradas na lista `tarefas`.
-
-    Regras:
-        - Se a lista estiver vazia, exiba uma mensagem avisando que
-          não há tarefas cadastradas e pare a função (return).
-        - Caso contrário, para cada tarefa, exiba o número dela na lista
-          (começando em 1), se está concluída ou não, o título e a
-          prioridade. Dica: use enumerate(tarefas, start=1).
-
-    Sugestão de formato de saída para cada linha:
-        1. [ ] Estudar Python (prioridade: alta)
-        2. [X] Lavar a louça (prioridade: baixa)
-    """
-    # TODO (Aula 1): trate o caso de lista vazia
-    # TODO (Aula 1): percorra a lista de tarefas e exiba cada uma formatada
-    pass
-
+        if len(tarefas) == 0:
+            print("\nNão há tarefas cadastradas. Retornando ao menu principal...")
+            return
+        else:
+            for numero, tarefa in enumerate(tarefas, start=1):
+                if tarefa['concluida'] == True:
+                    status = "[X]"
+                else: 
+                    status = "[ ]"
+                print(f"\n{numero}. {status} {tarefa['titulo']} (prioridade: {tarefa['prioridade']})")
 
 # =====================================================================
 # ===== AULA 2 — Lógica e manipulação de tarefas =====
 # =====================================================================
 
-def concluir_tarefa(indice):
+'''def concluir_tarefa(indice):
+    for indice, tarefa in enumerate(tarefas, start=1):
+        if indice = '''
     """
     Marca como concluída a tarefa na posição `indice` (começando em 1).
 
@@ -209,7 +193,7 @@ def exibir_menu():
     Na Aula 1 vocês só vão ter as opções 1, 2 e Sair. Vão completando
     as outras opções nas aulas seguintes.
     """
-    print("=== GERENCIADOR DE TAREFAS ===")
+    print("\n=== GERENCIADOR DE TAREFAS ===")
     print("1. Adicionar tarefa")
     print("2. Listar tarefas")
     # TODO (Aula 1): adicione a opção "Sair" (vai virar a opção 7 ao final)
@@ -244,7 +228,7 @@ def main():
 
     while True:
         exibir_menu()
-        opcao = input("Escolha uma opcao: ")
+        opcao = input("\nEscolha uma opcao: ")
 
         if opcao == "1":
             titulo = input("Titulo da tarefa: ")
