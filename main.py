@@ -56,47 +56,39 @@ def listar_tarefas():
 # ===== AULA 2 — Lógica e manipulação de tarefas =====
 # =====================================================================
 
-'''def concluir_tarefa(indice):
-    for indice, tarefa in enumerate(tarefas, start=1):
-        if indice = '''
-    """
-    Marca como concluída a tarefa na posição `indice` (começando em 1).
+def concluir_tarefa(indice):
+    if indice < 1 or indice > len(tarefas):
+            print("Número de tarefa inválido. Retornando ao menu principal...")
+            return
+    else:
+        for index, tarefa in enumerate(tarefas, start=1):
+            if indice == index:
+                tarefa['concluida'] = True
+                print(f"\nTarefa {tarefa['titulo']} concluída com sucesso.")
 
-    Regras:
-        - Se `indice` for menor que 1 ou maior que o tamanho da lista,
-          exiba uma mensagem de erro ("Numero de tarefa invalido.") e
-          pare a função (return).
-        - Caso contrário, altere a chave "concluida" da tarefa para True
-          e exiba uma mensagem confirmando a conclusão.
-
-    Lembre-se: o índice exibido para o usuário começa em 1, mas listas em
-    Python começam em 0. Você vai precisar ajustar isso (indice - 1).
     """
-    # TODO (Aula 2): valide o índice recebido
-    # TODO (Aula 2): marque a tarefa como concluída
-    # TODO (Aula 2): exiba uma mensagem de confirmação
     # TODO (Aula 3): depois de implementar salvar_tarefas(), chame-a aqui
     pass
-
+"""
 
 def remover_tarefa(indice):
-    """
-    Remove da lista a tarefa na posição `indice` (começando em 1).
+    if indice < 1 or indice > len(tarefas):
+            print("Número de tarefa inválido. Retornando ao menu principal...")
+            return
+    else:
+        for index, tarefa in enumerate(tarefas, start=1):
+            if indice == index:
+                tarefas.pop(indice-1)
+                print(f"\nTarefa {tarefa['titulo']} removida com sucesso.")
 
-    Regras:
-        - Mesma validação de índice de concluir_tarefa().
-        - Use o método tarefas.pop(indice - 1) para remover e guardar
-          a tarefa removida ao mesmo tempo.
-        - Exiba uma mensagem confirmando qual tarefa foi removida.
+"""
     """
-    # TODO (Aula 2): valide o índice recebido
-    # TODO (Aula 2): remova a tarefa da lista usando pop()
-    # TODO (Aula 2): exiba uma mensagem de confirmação
     # TODO (Aula 3): depois de implementar salvar_tarefas(), chame-a aqui
-    pass
+pass
 
 
 def editar_tarefa(indice, novo_titulo):
+    
     """
     [DESAFIO] Atualiza o título de uma tarefa existente.
 
@@ -180,25 +172,15 @@ def listar_pendentes():
 def exibir_menu():
     """
     Exibe as opções do menu principal no terminal.
-
-    Opções esperadas (versão final, Aula 3):
-        1. Adicionar tarefa
-        2. Listar tarefas
-        3. Concluir tarefa
-        4. Remover tarefa
-        5. Editar tarefa
-        6. Listar pendentes
-        7. Sair
-
-    Na Aula 1 vocês só vão ter as opções 1, 2 e Sair. Vão completando
-    as outras opções nas aulas seguintes.
     """
     print("\n=== GERENCIADOR DE TAREFAS ===")
     print("1. Adicionar tarefa")
     print("2. Listar tarefas")
-    # TODO (Aula 1): adicione a opção "Sair" (vai virar a opção 7 ao final)
-    # TODO (Aula 2): adicione as opções 3 (Concluir), 4 (Remover), 5 (Editar)
-    # TODO (Aula 3): adicione a opção 6 (Listar pendentes) e renumere "Sair" para 7
+    print("3. Concluir tarefa")
+    print("4. Remover tarefa")
+    print("5. Editar tarefa")
+    print("6. Listar pendentes")
+    print("7. Sair")
 
 
 def main():
@@ -228,23 +210,33 @@ def main():
 
     while True:
         exibir_menu()
-        opcao = input("\nEscolha uma opcao: ")
+        opcao = input("\nEscolha uma opção: ")
 
         if opcao == "1":
-            titulo = input("Titulo da tarefa: ")
+            titulo = input("\nDigite o título da tarefa: ")
             adicionar_tarefa(titulo)
 
         elif opcao == "2":
             listar_tarefas()
 
-        # TODO (Aula 1): implemente a opção de Sair (com break)
+        elif opcao == "3":
+            indice = int(input("\nDigite o número da tarefa que deseja concluir: "))
+            concluir_tarefa(indice)
+
+        elif opcao == "4":
+            indice = int(input("\nDigite o número da tarefa que deseja remover: "))
+            remover_tarefa(indice)
+
         # TODO (Aula 2): implemente as opções de concluir, remover e editar
         #                (cada uma com try/except para ValueError)
         # TODO (Aula 3): implemente a opção de listar pendentes e
         #                renumere a opção de sair
+        elif opcao == "7":
+            print("Encerrando o programa...")
+            break
 
         else:
-            print("Opcao invalida, tente novamente.\n")
+            print("\nOpção inválida, tente novamente.\n")
 
 
 if __name__ == "__main__":
